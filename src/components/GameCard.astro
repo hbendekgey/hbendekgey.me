@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+import type { Game } from "../data/games";
+
+interface Props {
+  game: Game;
+}
+
+const { name, image, complexity, players, tags } = Astro.props.game;
+---
+
+<div class="mt-8 border rounded-md p-5 text-center">
+  <div class="flex justify-center">
+    <img class="rounded pt-0 mt-0 size-52" src={image} alt={name} loading="lazy" />
+  </div>
+
+  <h3 class="mt-0"><b>{name}</b></h3>
+
+  {/* Each stat stays on one line; if the pair is too wide, they wrap as units */}
+  <p class="flex flex-wrap justify-center gap-x-7">
+    <span class="whitespace-nowrap"><Icon name="brain" /> {complexity}</span>
+    <span class="whitespace-nowrap"><Icon name="users" /> {players}</span>
+  </p>
+
+  <div>
+    {tags.map((tag) => (
+      <>
+        <span class="inline-block p-2 px-3 mb-2 mx-1 rounded-xl bg-gray-200">{tag}</span>{" "}
+      </>
+    ))}
+  </div>
+</div>

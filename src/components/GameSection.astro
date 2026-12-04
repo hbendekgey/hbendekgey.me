@@ -1,0 +1,19 @@
+---
+import GameCard from "./GameCard.astro";
+import type { GameSection } from "../data/games";
+
+interface Props {
+  section: GameSection;
+}
+
+const { id, title, color, games } = Astro.props.section;
+---
+
+<div id={id} class="flex justify-center">
+  <h3 class:list={["mt-16 w-60 py-4 text-center rounded", color]}>
+    <b>{title}</b>
+  </h3>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  {games.map((game) => <GameCard game={game} />)}
+</div>
