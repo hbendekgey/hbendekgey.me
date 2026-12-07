@@ -10,7 +10,7 @@ const { id, title, color, games } = Astro.props.section;
 ---
 
 <div id={id} class="flex justify-center">
-  <h3 class:list={["mt-16 w-60 py-4 text-center rounded", color]}>
+  <h3 class:list={["mt-16 w-60 py-4 text-center rounded whitespace-pre-line", color]}>
     <b>{title}</b>
   </h3>
 </div>
